@@ -1,0 +1,54 @@
+Это вывод команды `git diff 4e7a0b3..8b1e4d7` — разница между
+рабочей версией и сломанной. Три проблемы, видны за 30 секунд:
+
+--- a/app.py
++++ b/app.py
+@@ -48,13 +48,6 @@ def complete_habit(habit_id):
+
+     today = datetime.now().strftime("%Y-%m-%d")
+
+-    already_done = any(
+-        entry["habit_id"] == habit_id and entry["date"] == today
+-        for entry in data["log"]
+-    )
+-
+-    if already_done:
+-        print(f"'{habit['name']}' уже отмечена сегодня")
+-        return
+-
+     entry = {
+
+Проблема 1: Убрана проверка дубликатов. Теперь можно отметить
+привычку 10 раз за день, и статистика показывает чушь.
+
+@@ -80,10 +73,8 @@ def get_streak(habit_id):
+         entry_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+         expected_date = current_date - timedelta(days=streak)
+
+-        if entry_date == expected_date:
+-            streak += 1
+-        elif entry_date == expected_date - timedelta(days=1):
+-            streak += 1
+-            current_date = entry_date + timedelta(days=streak - 1)
+-        else:
++        if entry_date != expected_date:
+             break
++        streak += 1
+
+Проблема 2: Упрощена логика серий. Старая версия учитывала пропуски
+между днями. Новая — нет. Серия всегда 0 или 1.
+
+@@ -93,9 +84,6 @@ def show_stats():
+
+     for habit in data["habits"]:
+-        if not habit["active"]:
+-            continue
+-
+
+Проблема 3: Убран фильтр неактивных. Паузнутые привычки
+теперь показываются в статистике.
+
+---
+
+Команда для отката: git checkout 4e7a0b3 -- app.py
+Результат: файл восстановлен за 1 секунду. Все три бага исправлены.

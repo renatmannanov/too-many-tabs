@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1a1a2e;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Калькулятор */
+
+.calculator {
+    background-color: #16213e;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25),
+                0 10px 10px rgba(0, 0, 0, 0.22);
+    width: 320px;
+}
+
+/* Дисплей */
+
+.display {
+    background-color: #0f3460;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.display .previous {
+    color: #a0a0b0;
+    font-size: 14px;
+    margin-bottom: 8px;
+    min-height: 20px;
+    word-wrap: break-word;
+}
+
+.display .current {
+    color: #e8e8e8;
+    font-size: 32px;
+    font-weight: 300;
+    word-wrap: break-word;
+}
+
+/* Кнопки — общее */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    padding: 18px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 500;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Кнопки — цифры */
+
+.btn-number {
+    background-color: #1a1a4e;
+    color: #e8e8e8;
+}
+
+.btn-number:hover {
+    background-color: #2a2a6e;
+}
+
+/* Кнопки — операторы */
+
+.btn-operator {
+    background-color: #e94560;
+    color: white;
+}
+
+.btn-operator:hover {
+    background-color: #ff6b81;
+}
+
+/* Кнопки — очистка */
+
+.btn-clear {
+    background-color: #533483;
+    color: white;
+}
+
+.btn-clear:hover {
+    background-color: #7044a3;
+}
+
+/* Кнопка — результат */
+
+.btn-equals {
+    background-color: #0f9b58;
+    color: white;
+    grid-column: span 2;
+}
+
+.btn-equals:hover {
+    background-color: #14b86e;
+}
+
+/* Кнопка — ноль (широкая) */
+
+.btn-zero {
+    grid-column: span 2;
+}
